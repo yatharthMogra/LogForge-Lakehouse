@@ -1,0 +1,5 @@
+{"event_time":"2026-04-10T00:01:12Z","source":"auth-service","ip":"34.201.10.4","user_id":"u_1001","action":"login","status":"failure","metadata":{"device":"web","reason":"bad_password"}}
+{"event_time":"2026-04-10T00:02:02Z","source":"auth-service","ip":"34.201.10.4","user_id":"u_1001","action":"login","status":"failure","metadata":{"device":"web","reason":"bad_password"}}
+{"event_time":"2026-04-10T00:02:35Z","source":"auth-service","ip":"34.201.10.4","user_id":"u_1001","action":"login","status":"failure","metadata":{"device":"web","reason":"bad_password"}}
+{"event_time":"2026-04-10T00:05:21Z","source":"api-gateway","ip":"18.214.32.8","user_id":"svc_payments","action":"api_request","status":"success","metadata":{"endpoint":"/v1/payments","method":"POST"}}
+{"event_time":"2026-04-10T00:06:01Z","source":"edge-gateway","ip":"52.10.3.11","user_id":"vehicle_8912","action":"token_refresh","status":"success","metadata":{"region":"us-west"}}
