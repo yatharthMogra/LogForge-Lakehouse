@@ -10,7 +10,7 @@ from typing import Any
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-from plugins.callbacks import notify_failure
+from plugins.callbacks import notify_failure, notify_sla_miss
 
 RAW_INPUT_DIR = Path("/opt/airflow/data/sample_logs")
 BRONZE_DIR = Path("/opt/airflow/data/bronze")
@@ -86,15 +86,17 @@ with DAG(
     dagrun_timeout=timedelta(minutes=30),
     default_args={
         "owner": "security-platform",
-        "retries": 1,
-        "retry_delay": timedelta(minutes=5),
+        "retries": 3,
+        "retry_delay": timedelta(minutes=3),
         "on_failure_callback": notify_failure,
     },
+    sla_miss_callback=notify_sla_miss,
     tags=["security", "ingestion", "bronze"],
 ) as dag:
     classify_and_land = PythonOperator(
         task_id="classify_and_land_files",
         python_callable=_classify_and_land_files,
+        sla=timedelta(minutes=10),
     )
 
     classify_and_land
