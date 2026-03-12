@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+import os
 from datetime import datetime, timedelta
 
 from airflow import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.operators.bash import BashOperator
 
 from plugins.callbacks import notify_failure
 
@@ -18,14 +19,31 @@ with DAG(
     dagrun_timeout=timedelta(minutes=60),
     default_args={
         "owner": "security-platform",
-        "retries": 1,
+        "retries": 2,
         "retry_delay": timedelta(minutes=10),
         "on_failure_callback": notify_failure,
     },
     tags=["security", "spark", "silver", "gold"],
 ) as dag:
-    start = EmptyOperator(task_id="start")
-    scaffold_ready = EmptyOperator(task_id="scaffold_ready")
-    end = EmptyOperator(task_id="end")
+    spark_submit_prefix = os.getenv("SPARK_SUBMIT_BIN", "/opt/bitnami/spark/bin/spark-submit")
 
-    start >> scaffold_ready >> end
+    transform_security_logs = BashOperator(
+        task_id="transform_security_logs",
+        bash_command=f"{spark_submit_prefix} /opt/spark-apps/jobs/transform_security_logs.py --input /opt/airflow/data/bronze",
+    )
+
+    gold_aggregations = BashOperator(
+        task_id="gold_aggregations",
+        bash_command=f"{spark_submit_prefix} /opt/spark-apps/jobs/gold_aggregations.py",
+    )
+
+    anomaly_rules = BashOperator(
+        task_id="anomaly_rules",
+        bash_command=(
+            f"{spark_submit_prefix} /opt/spark-apps/jobs/anomaly_rules.py "
+            "--failed-threshold ${FAILED_LOGIN_THRESHOLD:-5} "
+            "--window-minutes ${FAILED_LOGIN_WINDOW_MINUTES:-10}"
+        ),
+    )
+
+    transform_security_logs >> [gold_aggregations, anomaly_rules]
