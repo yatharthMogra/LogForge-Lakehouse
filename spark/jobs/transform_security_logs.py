@@ -19,7 +19,7 @@ def build_spark_session() -> SparkSession:
 
 
 def normalize_base(df: DataFrame) -> DataFrame:
-    return (
+    base = (
         df.withColumn("event_time", F.to_timestamp("event_time"))
         .withColumn("ip", F.trim(F.col("ip")))
         .withColumn("source", F.trim(F.col("source")))
@@ -34,6 +34,9 @@ def normalize_base(df: DataFrame) -> DataFrame:
         .withColumn("event_category", event_category(F.col("action")))
         .withColumn("risk_signal", risk_signal(F.col("action"), F.col("status")))
     )
+    if "risk_score" not in base.columns:
+        base = base.withColumn("risk_score", F.lit(None).cast("double"))
+    return base
 
 
 def write_iceberg_table(df: DataFrame, table_name: str, mode: str = "append") -> None:
