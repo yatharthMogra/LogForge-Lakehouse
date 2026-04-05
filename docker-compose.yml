@@ -29,10 +29,9 @@ services:
       "
 
   spark:
-    image: bitnami/spark:3.5
+    image: spark:3.5.0-java17-python3
     container_name: spark
-    environment:
-      SPARK_MODE: master
+    command: ["bash", "-lc", "tail -f /dev/null"]
     ports:
       - "4040:4040"
       - "7077:7077"

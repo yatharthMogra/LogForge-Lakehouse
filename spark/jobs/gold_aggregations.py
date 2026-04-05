@@ -7,6 +7,7 @@ from pyspark.sql import functions as F
 def build_spark_session() -> SparkSession:
     return (
         SparkSession.builder.appName("gold_aggregations")
+        .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.5.2")
         .config("spark.sql.catalog.local", "org.apache.iceberg.spark.SparkCatalog")
         .config("spark.sql.catalog.local.type", "hadoop")
         .config("spark.sql.catalog.local.warehouse", "/opt/spark-apps/warehouse")

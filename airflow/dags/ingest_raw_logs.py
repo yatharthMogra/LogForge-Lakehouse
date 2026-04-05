@@ -10,7 +10,7 @@ from typing import Any
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 
-from plugins.callbacks import notify_failure, notify_sla_miss
+from callbacks import notify_failure, notify_sla_miss
 
 RAW_INPUT_DIR = Path("/opt/airflow/data/sample_logs")
 BRONZE_DIR = Path("/opt/airflow/data/bronze")

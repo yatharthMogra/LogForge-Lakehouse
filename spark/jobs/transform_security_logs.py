@@ -5,12 +5,13 @@ import argparse
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
-from spark.lib.enrichment import country_from_ip, event_category, risk_signal
+from lib.enrichment import country_from_ip, event_category, risk_signal
 
 
 def build_spark_session() -> SparkSession:
     return (
         SparkSession.builder.appName("transform_security_logs")
+        .config("spark.jars.packages", "org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.5.2")
         .config("spark.sql.catalog.local", "org.apache.iceberg.spark.SparkCatalog")
         .config("spark.sql.catalog.local.type", "hadoop")
         .config("spark.sql.catalog.local.warehouse", "/opt/spark-apps/warehouse")
