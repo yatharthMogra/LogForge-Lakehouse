@@ -1,9 +1,9 @@
 # SecurityLog Lakehouse
 
 ## TL;DR
-- Builds a security-data pipeline from raw logs to analytics-ready tables.
-- Uses Airflow + Spark + Iceberg to support scale, reliability, and schema evolution.
-- Enables fast incident triage with clean datasets, quarantine handling, and anomaly flags.
+- Built a security-data pipeline from raw logs to analytics-ready tables.
+- Used Airflow + Spark + Iceberg to support scale, reliability, and schema evolution.
+- Enabled fast incident triage with clean datasets, quarantine handling, and anomaly flags.
 
 ## 1) Project Overview
 SecurityLog Lakehouse is a scalable platform for ingesting and processing high-volume security logs into a structured lakehouse.  
